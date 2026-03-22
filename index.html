@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Pimp a Butterfly - Analysis</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        /* Base Reset & Fonts */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            font-family: 'Times New Roman', Times, serif;
+            color: #000000;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Container for Centering */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .red-text {
+            color: #D32F2F;
+            font-weight: bold;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: #666;
+            margin-bottom: 10px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        /* Layout Grid */
+        .grid-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 120px;
+            align-items: center;
+        }
+
+        .grid-section.reverse {
+            direction: rtl; /* For alternating layout */
+        }
+        
+        .grid-section.reverse > * {
+            direction: ltr; /* Reset text direction */
+        }
+
+        .content-col {
+            padding: 20px;
+        }
+
+        .image-col {
+            position: relative;
+        }
+
+        .image-col img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+        }
+
+        .image-col img:hover {
+            filter: grayscale(0%);
+        }
+
+        /* Hero Section (Page 1) */
+        .hero {
+            text-align: center;
+            margin-bottom: 100px;
+            padding-top: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero .hero-img-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .hero img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #000;
+        }
+
+        .hero .transformation-text {
+            font-size: 1.5rem;
+            margin: 30px 0;
+            letter-spacing: 1px;
+        }
+
+        /* Song Interactive Elements */
+        .song-list {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .song-item {
+            margin-bottom: 15px;
+            position: relative;
+            cursor: pointer;
+            padding: 10px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .song-item:hover {
+            border-left: 3px solid #D32F2F;
+            background-color: #f9f9f9;
+        }
+
+        .song-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .song-title i {
+            font-size: 1rem;
+            color: #D32F2F;
+        }
+
+        .lyrics-tooltip {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.5s ease;
+            opacity: 0;
+            font-style: italic;
+            font-family: 'Courier New', Courier, monospace;
+            color: #555;
+            margin-top: 5px;
+            padding-left: 20px;
+            font-size: 0.95rem;
+            border-left: 1px solid #ccc;
+        }
+
+        .song-item:hover .lyrics-tooltip {
+            max-height: 100px; /* Approximate height */
+            opacity: 1;
+            margin-top: 10px;
+        }
+
+        /* Page 7 - Personal Connection */
+        .final-section {
+            text-align: center;
+            padding: 100px 20px;
+            background-color: #fafafa;
+            border-top: 1px solid #eee;
+            margin-bottom: 0;
+        }
+
+        .final-quote {
+            font-size: 2rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-style: italic;
+        }
+
+        .thank-you {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #D32F2F;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-section, .grid-section.reverse {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .grid-section.reverse {
+                direction: ltr;
+            }
+
+            .image-col img {
+                box-shadow: none;
+            }
+            
+            p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .song-item {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- PAGE 1: INTRODUCTION -->
+        <div class="hero">
+            <span class="section-label">Page 01 - Introduction</span>
+            <h1>Why 'To Pimp a Butterfly' is the<br>Greatest Rap Album of All Time</h1>
+            <h3 class="section-subtitle">An Analysis of Kendrick Lamar's Masterpiece</h3>
+            
+            <div class="hero-img-container">
+                <img src="https://a.lovart.ai/artifacts/user/d7Ck9fYWgL2vwcyu.jpg" alt="TPAB Album Cover">
+            </div>
+
+            <div class="transformation-text red-text">
+                Caterpillar &rarr; Cocoon &rarr; Butterfly
+            </div>
+            
+            <p style="margin: 0 auto;">
+                A story of self-growth through transformation. Like a caterpillar struggling through darkness in its cocoon before emerging with wings, Kendrick traces a journey from pain and self-doubt to liberation and self-love.
+            </p>
+        </div>
+
+        <!-- PAGE 2: THE CATERPILLAR -->
+        <div class="grid-section">
+            <div class="image-col">
+                <img src="https://a.lovart.ai/artifacts/user/aVwTEAAdgF9T9Wsn.jpg" alt="Kendrick with Crown of Thorns">
+            </div>
+            <div class="content-col">
+                <span class="section-label">Page 02</span>
+                <h2 class="section-title">The Caterpillar</h2>
+                <h3 class="section-subtitle red-text">Trapped</h3>
+                <p>
+                    Trapped in materialism and industry pressures. The caterpillar consumes everything around it, driven by instinct and survival in a harsh environment. It represents Kendrick before his awakening, caught in the cycle of fame and expectation.
+                </p>
+                <div class="song-list">
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> Wesley's Theory</div>
+                        <div class="lyrics-tooltip">"What you want, a house or a car? Forty acres and a mule, a piano, a guitar?"</div>
+                    </div>
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> King Kunta</div>
+                        <div class="lyrics-tooltip">"I got a bone to pick, I don't want you monkey mouth motherfuckers sittin' in my throne"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: THE COCOON -->
+        <div class="grid-section reverse">
+            <div class="image-col">
+                <img src="https://a.lovart.ai/artifacts/user/WtV41tm3cxLKv1cl.jpg" alt="Kendrick performing">
+            </div>
+            <div class="content-col">
+                <span class="section-label">Page 03</span>
+                <h2 class="section-title">The Cocoon</h2>
+                <h3 class="section-subtitle red-text">Internal Conflict</h3>
+                <p>
+                    Mental imprisonment and emotional breakdown. The cocoon isolates the caterpillar from the world. It is a place of deep introspection, but also of suffocating darkness where old habits die hard.
+                </p>
+                <div class="song-list">
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> Institutionalized</div>
+                        <div class="lyrics-tooltip">"What money got to do with it when I don't know the full definition of a rap image?"</div>
+                    </div>
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> u</div>
+                        <div class="lyrics-tooltip">"Loving you is complicated"</div>
+                    </div>
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> Alright</div>
+                        <div class="lyrics-tooltip">"We gon' be alright"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: GROWTH -->
+        <div class="grid-section">
+            <div class="image-col">
+                <img src="https://a.lovart.ai/artifacts/user/P6HQMOJGyJHIGtaa.webp" alt="Contemplative Man">
+            </div>
+            <div class="content-col">
+                <span class="section-label">Page 04</span>
+                <h2 class="section-title">Growth</h2>
+                <h3 class="section-subtitle red-text">Self-Discovery</h3>
+                <p>
+                    Spiritual awakening. Transformation isn't just personal—it's collective. Being a butterfly means uplifting others. Inside the cocoon, the necessary changes begin to take shape through understanding one's roots and purpose.
+                </p>
+                <div class="song-list">
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> Momma</div>
+                        <div class="lyrics-tooltip">"I know everything, I know myself, I know mortality"</div>
+                    </div>
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> How Much a Dollar Cost</div>
+                        <div class="lyrics-tooltip">"Have you ever opened up Exodus 14? A humble man is all that we ever need"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5: SELF-REALIZATION -->
+        <div class="grid-section reverse">
+            <div class="image-col">
+                <img src="https://a.lovart.ai/artifacts/user/V03X8jA77AEr2kdt.webp" alt="Kendrick by Car">
+            </div>
+            <div class="content-col">
+                <span class="section-label">Page 05</span>
+                <h2 class="section-title">Self-Realization</h2>
+                <h3 class="section-subtitle red-text">Community</h3>
+                <p>
+                    From self to collective awareness. Addressing racism. The realization that individual success is hollow without community upliftment. Confronting the hypocrisy within oneself and society.
+                </p>
+                <div class="song-list">
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> Complexion (A Zulu Love)</div>
+                        <div class="lyrics-tooltip">"Complexion don't mean a thing"</div>
+                    </div>
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> The Blacker the Berry</div>
+                        <div class="lyrics-tooltip">"I'm the biggest hypocrite of 2015"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 6: TRANSFORMATION -->
+        <div class="grid-section">
+            <div class="image-col">
+                <img src="https://a.lovart.ai/artifacts/user/jLQ3R8TmQFKtV1Ax.jpg" alt="Moth/Butterfly">
+            </div>
+            <div class="content-col">
+                <span class="section-label">Page 06</span>
+                <h2 class="section-title">The Butterfly</h2>
+                <h3 class="section-subtitle red-text">Transformation</h3>
+                <p>
+                    Authenticity and radical self-love. Emerging from the cocoon, the butterfly is free. It flies not just for itself, but to show others what is possible. A masterpiece of our generation.
+                </p>
+                <div class="song-list">
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> i</div>
+                        <div class="lyrics-tooltip">"I love myself"</div>
+                    </div>
+                    <div class="song-item">
+                        <div class="song-title"><i class="ri-music-2-line"></i> Mortal Man</div>
+                        <div class="lyrics-tooltip">"Do you believe in me? Are you deceiving me? Could I let you down easily, is your heart where it need to be?"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PAGE 7: PERSONAL CONNECTION -->
+    <div class="final-section">
+        <div class="container">
+            <span class="section-label">Page 07 - Personal Connection</span>
+            <h3 class="section-subtitle red-text" style="margin-bottom: 40px;">Our Journey</h3>
+            
+            <div class="final-quote">
+                This album is a narrative, a poem, and a mirror—capturing the pain, confusion, and transformation we all experience.
+            </div>
+            
+            <div class="thank-you">Thank you.</div>
+        </div>
+    </div>
+
+</body>
+</html>
